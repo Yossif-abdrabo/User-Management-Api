@@ -1,0 +1,48 @@
+
+### Welcome Endpoint
+GET http://localhost:5188/
+
+### Login to get API Key
+POST http://localhost:5188/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "1234"
+}
+
+### Get All Users (Authenticated)
+GET http://localhost:5188/users
+X-API-Key: admin-key-456
+
+### Create a New User
+POST http://localhost:5188/users
+Content-Type: application/json
+X-API-Key: admin-key-456
+
+{
+  "username": "johndoe",
+  "email": "john@example.com",
+  "fullName": "John Doe",
+  "age": 30
+}
+
+### Get User by ID
+GET http://localhost:5188/users/1
+X-API-Key: admin-key-456
+
+### Update User by ID
+PUT http://localhost:5188/users/1
+Content-Type: application/json
+X-API-Key: admin-key-456
+
+{
+  "username": "johnny",
+  "email": "johnny@example.com",
+  "fullName": "Johnny Doe",
+  "age": 31
+}
+
+### Delete User by ID
+DELETE http://localhost:5188/users/1
+X-API-Key: admin-key-456
